@@ -8,7 +8,9 @@
 
 export const site = {
   name: "Ataúdes Madrid",
-  url: "https://ataudesmadrid.com",
+  // Dirección pública actual. TODO: volver a "https://ataudesmadrid.com" cuando
+  // el dominio apunte a Vercel (hoy sigue sirviendo la web antigua de WordPress).
+  url: "https://ataudes-madrid.vercel.app",
   tagline: "Calidad y elegancia a tu alcance",
   description:
     "Fabricantes mexicanos de ataúdes finos de madera de caoba, cedro y encino en Uruapan, Michoacán, para el sector de servicios fúnebres.",
