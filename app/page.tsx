@@ -1,23 +1,40 @@
-import { Header } from "@/components/header"
-import { HeroSection } from "@/components/hero-section"
-import { BenefitsSection } from "@/components/benefits-section"
-import { CatalogSection } from "@/components/catalog-section"
-import { ProcessSection } from "@/components/process-section"
-import { ContactSection } from "@/components/contact-section"
-import { Footer } from "@/components/footer"
+import { SiteHeader } from "@/components/site-header"
+import { Hero } from "@/components/hero"
+import { OficioSection } from "@/components/oficio-section"
+import { CatalogoSection } from "@/components/catalogo-section"
+import { ProcesoSection } from "@/components/proceso-section"
+import { MaderasSection } from "@/components/maderas-section"
+import { FunerariasSection } from "@/components/funerarias-section"
+import { FaqSection, faqs } from "@/components/faq-section"
+import { ContactoSection } from "@/components/contacto-section"
+import { SiteFooter } from "@/components/site-footer"
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+}
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
-      <main>
-        <HeroSection />
-        <BenefitsSection />
-        <CatalogSection />
-        <ProcessSection />
-        <ContactSection />
+    <>
+      <SiteHeader />
+      <main id="contenido">
+        <Hero />
+        <CatalogoSection />
+        <OficioSection />
+        <ProcesoSection />
+        <MaderasSection />
+        <FunerariasSection />
+        <FaqSection />
+        <ContactoSection />
       </main>
-      <Footer />
-    </div>
+      <SiteFooter />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+    </>
   )
 }
